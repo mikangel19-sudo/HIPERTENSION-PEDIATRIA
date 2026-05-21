@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hipertensión en Pediatría</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #3b82f6;
+    --boy-primary: #1d4ed8;
+    --boy-light: #dbeafe;
+    --boy-mid: #93c5fd;
+    --boy-border: #3b82f6;
+    --girl-primary: #be185d;
+    --girl-light: #fce7f3;
+    --girl-mid: #f9a8d4;
+    --girl-border: #ec4899;
+    --normal: #16a34a;
+    --normal-bg: #dcfce7;
+    --stage1: #d97706;
+    --stage1-bg: #fef3c7;
+    --stage2: #dc2626;
+    --stage2-bg: #fee2e2;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .app-header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2d5a9e 60%, #1e3a5f 100%);
+    color: white;
+    text-align: center;
+    padding: 28px 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .app-title {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .app-title span {
+    color: #93c5fd;
+  }
+  .app-subtitle {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-top: 6px;
+    font-weight: 400;
+    line-height: 1.5;
+    position: relative;
+  }
+  .ecg-line {
+    width: 100%;
+    height: 28px;
+    margin: 10px 0 0;
+    position: relative;
+  }
+  .ecg-line svg { width: 100%; height: 28px; }
+
+  /* MAIN */
+  .container { max-width: 700px; margin: 0 auto; padding: 20px 16px 0; }
+
+  /* SECTION CARD */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 20px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header .icon { font-size: 18px; }
+  .card-body { padding: 20px; }
+
+  /* FORM GRID */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  input, select {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+  }
+  input::placeholder { color: #cbd5e1; }
+
+  /* SEX TOGGLE */
+  .sex-toggle { display: flex; gap: 10px; }
+  .sex-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .sex-btn.boy.active { background: var(--boy-light); border-color: var(--boy-border); color: var(--boy-primary); }
+  .sex-btn.girl.active { background: var(--girl-light); border-color: var(--girl-border); color: var(--girl-primary); }
+  .sex-btn:hover { transform: translateY(-1px); }
+
+  /* TA INPUTS */
+  .ta-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ta-sep { font-size: 28px; font-weight: 300; color: var(--muted); padding-top: 18px; }
+
+  /* CALCULATE BTN */
+  .calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+  }
+  .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37,99,235,0.45); }
+  .calc-btn:active { transform: translateY(0); }
+
+  /* RESULTS SECTION */
+  #results { display: none; }
+
+  /* PERCENTILE TABLE */
+  .pct-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .pct-card.boy .pct-header { background: linear-gradient(135deg, var(--boy-primary), #3b82f6); }
+  .pct-card.girl .pct-header { background: linear-gradient(135deg, var(--girl-primary), #ec4899); }
+  .pct-header {
+    color: white;
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pct-body { background: white; padding: 16px 18px; }
+
+  .height-pct-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .boy .height-pct-badge { background: var(--boy-light); color: var(--boy-primary); border: 2px solid var(--boy-mid); }
+  .girl .height-pct-badge { background: var(--girl-light); color: var(--girl-primary); border: 2px solid var(--girl-mid); }
+
+  /* Table scroll wrapper for mobile */
+  .table-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+  }
+  .table-scroll-wrap::-webkit-scrollbar { height: 4px; }
+  .table-scroll-wrap::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+  .ta-ref-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 13px; }
+  .ta-ref-table th {
+    padding: 8px 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  .boy .ta-ref-table th { color: var(--boy-primary); }
+  .girl .ta-ref-table th { color: var(--girl-primary); }
+  .ta-ref-table td {
+    padding: 7px 8px;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ta-ref-table tr:last-child td { border-bottom: none; }
+  .ta-ref-table .pct-label { font-weight: 700; text-align: left; min-width: 110px; }
+  .boy .ta-ref-table .pct-label { color: var(--boy-primary); }
+  .girl .ta-ref-table .pct-label { color: var(--girl-primary); }
+
+  /* Highlighted column for patient's height percentile */
+  .ta-ref-table td.col-highlight {
+    background: #fffde7;
+    font-weight: 800;
+    font-size: 14px;
+    position: relative;
+  }
+  .boy .ta-ref-table td.col-highlight { background: #e0f0ff; color: var(--boy-primary); }
+  .girl .ta-ref-table td.col-highlight { background: #fce4f3; color: var(--girl-primary); }
+  .ta-ref-table th.col-highlight {
+    border-bottom: 3px solid;
+    border-radius: 0;
+  }
+  .boy .ta-ref-table th.col-highlight { background: #dbeafe; color: var(--boy-primary); border-color: var(--boy-primary); }
+  .girl .ta-ref-table th.col-highlight { background: #fce7f3; color: var(--girl-primary); border-color: var(--girl-primary); }
+
+  .patient-ta-row td { background: #fafafa; }
+  .patient-ta-row td:nth-child(2), .patient-ta-row td:nth-child(3) {
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  /* INTERPRETATION */
+  .interp-card {
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid;
+  }
+  .interp-normal { background: var(--normal-bg); border-color: var(--normal); }
+  .interp-stage1 { background: var(--stage1-bg); border-color: var(--stage1); }
+  .interp-stage2 { background: var(--stage2-bg); border-color: var(--stage2); }
+  .interp-title { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+  .interp-normal .interp-title { color: var(--normal); }
+  .interp-stage1 .interp-title { color: var(--stage1); }
+  .interp-stage2 .interp-title { color: var(--stage2); }
+  .interp-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* CRISIS QUESTION */
+  #crisis-question {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .crisis-q-header {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: white;
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .crisis-q-body { padding: 18px; }
+  .crisis-btn-group { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .crisis-btn {
+    flex: 1;
+    min-width: 160px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .crisis-btn:hover { transform: translateY(-2px); }
+  .crisis-btn.urgencia { border-color: #d97706; color: #92400e; }
+  .crisis-btn.urgencia:hover, .crisis-btn.urgencia.active { background: #fef3c7; border-color: #d97706; }
+  .crisis-btn.emergencia { border-color: #dc2626; color: #7f1d1d; }
+  .crisis-btn.emergencia:hover, .crisis-btn.emergencia.active { background: #fee2e2; border-color: #dc2626; }
+  .crisis-symptoms { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* ALGORITHM */
+  .algo-card {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .algo-card.boy .algo-header { background: linear-gradient(135deg, var(--boy-primary), #3b82f6); }
+  .algo-card.girl .algo-header { background: linear-gradient(135deg, var(--girl-primary), #ec4899); }
+  .algo-header {
+    color: white;
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .algo-body { padding: 16px 18px; background: white; }
+
+  /* ALGO BLOCKS */
+  .algo-block {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 2px solid;
+    position: relative;
+  }
+  .boy .algo-block { border-color: var(--boy-mid); background: var(--boy-light); }
+  .girl .algo-block { border-color: var(--girl-mid); background: var(--girl-light); }
+  .algo-block.urgencia-block { border-color: #fbbf24; background: #fffbeb; }
+  .algo-block.emergencia-block { border-color: #fca5a5; background: #fff5f5; }
+
+  .drug-name { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+  .boy .drug-name { color: var(--boy-primary); }
+  .girl .drug-name { color: var(--girl-primary); }
+  .urgencia-block .drug-name { color: #92400e; }
+  .emergencia-block .drug-name { color: #7f1d1d; }
+  .drug-dose { font-size: 13px; line-height: 1.6; color: var(--text); }
+  .drug-dose strong { font-weight: 800; font-size: 15px; color: #1e293b; }
+  .drug-calc { 
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .boy .drug-calc { color: var(--boy-primary); }
+  .girl .drug-calc { color: var(--girl-primary); }
+  .urgencia-block .drug-calc { color: #92400e; }
+  .emergencia-block .drug-calc { color: #991b1b; }
+
+  .arrow-down {
+    text-align: center;
+    font-size: 22px;
+    color: var(--muted);
+    margin: 2px 0;
+    line-height: 1;
+  }
+  .alt-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .algo-section-title {
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 0 4px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .algo-cols { display: flex; gap: 14px; }
+  .algo-col { flex: 1; }
+  .algo-col-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .urgencia-title { background: #fef3c7; color: #92400e; border: 2px solid #fbbf24; }
+  .emergencia-title { background: #fee2e2; color: #7f1d1d; border: 2px solid #fca5a5; }
+
+  .note-text {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .app-footer {
+    text-align: center;
+    padding: 20px 16px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .footer-name {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--text);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* RESET BTN */
+  .reset-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f1f5f9;
+    color: var(--muted);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+  .reset-btn:hover { background: #e2e8f0; }
+
+  @media (max-width: 480px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .algo-cols { flex-direction: column; }
+  }
+
+  /* CLOCK dot reused inline in card-header */
+  .clock-dot {
+    width: 6px; height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+    animation: pulse-dot 1s infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity:1; } 50% { opacity:0.3; }
+  }
+
+  /* TAM auto field */
+  .tam-display {
+    border: 2px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    color: #4338ca;
+    background: #eef2ff;
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* REGISTRY */
+  .registry-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .registry-header {
+    padding: 14px 20px;
+    font-weight: 800;
+    font-size: 14px;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .registry-body { padding: 0; }
+  .registry-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .reg-date-group { border-bottom: 1px solid var(--border); }
+  .reg-date-label {
+    padding: 8px 16px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background: #f8fafc;
+  }
+  .reg-patient-row {
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+  }
+  .reg-patient-row:hover { background: #f0f9ff; }
+  .reg-patient-row:last-child { border-bottom: none; }
+  .reg-patient-name { font-weight: 700; font-size: 14px; color: var(--text); }
+  .reg-patient-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .reg-expand-icon { color: var(--muted); font-size: 16px; transition: transform 0.2s; }
+  .reg-patient-row.open .reg-expand-icon { transform: rotate(90deg); }
+
+  .reg-records-panel {
+    display: none;
+    background: #f8fafc;
+    border-bottom: 2px solid var(--border);
+  }
+  .reg-records-panel.open { display: block; }
+  .reg-record-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px;
+    padding: 8px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12px;
+    align-items: center;
+  }
+  .reg-record-row:last-of-type { border-bottom: none; }
+  .reg-record-header {
+    font-weight: 800;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 8px 20px 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .reg-record-time { font-weight: 700; color: var(--muted); }
+  .reg-record-tas { font-weight: 800; color: #1d4ed8; }
+  .reg-record-tad { font-weight: 800; color: #7c3aed; }
+  .reg-record-tam { font-weight: 800; color: #059669; }
+  .reg-delete-btn {
+    margin: 10px 16px 12px;
+    width: calc(100% - 32px);
+    padding: 9px;
+    background: #fff;
+    color: #dc2626;
+    border: 2px solid #fca5a5;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reg-delete-btn:hover { background: #fee2e2; border-color: #dc2626; }
+
+  .save-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1e3a5f;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    z-index: 9999;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  .save-toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══ PANTALLA DE LICENCIA ══════════════════════════════════════════════════ -->
+<div id="_lic_overlay" style="display:none;position:fixed;inset:0;z-index:99999;
+  background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#0f172a 100%);
+  flex-direction:column;align-items:center;justify-content:center;padding:24px;">
+
+  <div style="max-width:400px;width:100%;text-align:center;">
+    <!-- Logo / título -->
+    <div style="font-size:48px;margin-bottom:8px;">💉</div>
+    <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px;margin-bottom:4px;">
+      Hipertensión en <span style="color:#93c5fd;">Pediatría</span>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:28px;">
+      Dr. Miguel Ángel Morales Meza · Uso clínico autorizado
+    </div>
+
+    <!-- Card de activación -->
+    <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+      border-radius:18px;padding:24px 20px;">
+
+      <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:14px;">
+        🔐 Ingrese su código de licencia
+      </div>
+
+      <input id="_lic_input" type="text" maxlength="24" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"
+        oninput="_fmtLicInput(event)"
+        onkeydown="if(event.key==='Enter')_activateLicense()"
+        style="width:100%;padding:12px 14px;border-radius:10px;border:2px solid rgba(255,255,255,0.2);
+          background:rgba(255,255,255,0.08);color:#fff;font-size:15px;font-family:'Nunito',monospace;
+          font-weight:700;letter-spacing:2px;text-align:center;outline:none;
+          transition:border-color 0.2s;margin-bottom:12px;"
+        onfocus="this.style.borderColor='#93c5fd'"
+        onblur="this.style.borderColor='rgba(255,255,255,0.2)'"
+      />
+
+      <button onclick="_activateLicense()"
+        style="width:100%;padding:13px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+          color:#fff;border:none;border-radius:10px;font-family:'Nunito',sans-serif;
+          font-weight:800;font-size:15px;cursor:pointer;letter-spacing:0.3px;
+          box-shadow:0 4px 14px rgba(59,130,246,0.4);transition:opacity 0.2s;"
+        onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+        Activar licencia
+      </button>
+
+      <div id="_lic_msg" style="display:none;margin-top:12px;font-size:12px;
+        font-weight:700;line-height:1.5;padding:8px 12px;border-radius:8px;
+        background:rgba(255,255,255,0.06);color:#fca5a5;"></div>
+
+      <!-- ID del dispositivo (para el administrador) -->
+      <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;">
+        <button onclick="_showFP()"
+          style="background:none;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.45);
+            font-family:'Nunito',sans-serif;font-size:11px;font-weight:600;
+            padding:6px 14px;border-radius:20px;cursor:pointer;transition:all 0.2s;"
+          onmouseover="this.style.color='rgba(255,255,255,0.75)'"
+          onmouseout="this.style.color='rgba(255,255,255,0.45)'">
+          Ver ID de este dispositivo
+        </button>
+        <div id="_lic_fp" style="display:none;margin-top:8px;font-size:12px;
+          font-weight:800;color:#93c5fd;letter-spacing:1px;word-break:break-all;"></div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.5;">
+          Proporcione este ID al administrador para obtener su código de licencia.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;font-size:10px;color:rgba(255,255,255,0.25);line-height:1.6;">
+      Software de uso clínico exclusivo · Distribución no autorizada prohibida<br>
+      Hospital General de Ticoman (IMSS Bienestar) · HGZ 68 · CDMX
+    </div>
+  </div>
+</div>
+<!-- ══ FIN PANTALLA DE LICENCIA ══════════════════════════════════════════════ -->
+
+<div id="_app_root">
+
+<div class="app-header">
+  <div class="app-title">💉 <span>Hipertensión</span> en Pediatría</div>
+  <div class="app-subtitle">
+    Clasificación de TA basada en:<br>
+    <em>Task Force on High Blood Pressure in Children and Adolescents – Pediatrics 2004 / AAP 2017</em><br>
+    <span style="font-weight:700; font-size:12px; opacity:0.9; letter-spacing:0.3px;">Dr. Miguel Ángel Morales Meza</span>
+  </div>
+  <div class="ecg-line">
+    <svg viewBox="0 0 700 28" preserveAspectRatio="none">
+      <polyline points="0,14 60,14 80,4 95,24 110,4 125,14 200,14 220,4 235,24 250,4 265,14 340,14 360,4 375,24 390,4 405,14 480,14 500,4 515,24 530,4 545,14 620,14 640,4 655,24 670,4 685,14 700,14"
+        fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+    </svg>
+  </div>
+</div>
+<div class="container">
+
+  <!-- PATIENT DATA CARD -->
+  <div class="card">
+    <div class="card-header" style="justify-content:space-between;">
+      <span style="display:flex;align-items:center;gap:8px;"><span class="icon">👤</span> Datos del Paciente</span>
+      <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#64748b;letter-spacing:0.4px;">
+        <span class="clock-dot" style="width:6px;height:6px;flex-shrink:0;"></span>
+        <span id="clock-display" style="font-family:'Nunito',monospace;">--:--:--</span>
+      </span>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Nombre del Paciente</label>
+          <input type="text" id="nombre" placeholder="Nombre completo" />
+        </div>
+        <div class="form-group">
+          <label>Edad (años)</label>
+          <input type="number" id="edad" min="1" max="17" placeholder="1 – 17" />
+        </div>
+        <div class="form-group">
+          <label>Peso (kg)</label>
+          <input type="number" id="peso" min="1" max="150" step="0.1" placeholder="kg" />
+        </div>
+        <div class="form-group full">
+          <label>Talla (cm)</label>
+          <input type="number" id="talla" min="50" max="220" step="0.1" placeholder="cm" />
+        </div>
+        <div class="form-group full">
+          <label>Sexo</label>
+          <div class="sex-toggle">
+            <button class="sex-btn boy" id="btn-nino" onclick="setSex('nino')">♂ Niño</button>
+            <button class="sex-btn girl" id="btn-nina" onclick="setSex('nina')">♀ Niña</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TA CARD -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">🩺</span> Cifras de Tensión Arterial
+    </div>
+    <div class="card-body">
+      <div class="ta-row">
+        <div class="form-group" style="flex:1">
+          <label>Sistólica (mmHg)</label>
+          <input type="number" id="tas" min="50" max="250" placeholder="mmHg" oninput="calcTAM()" />
+        </div>
+        <div class="ta-sep">/</div>
+        <div class="form-group" style="flex:1">
+          <label>Diastólica (mmHg)</label>
+          <input type="number" id="tad" min="20" max="180" placeholder="mmHg" oninput="calcTAM()" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:12px;">
+        <label>TA Media — TAM (mmHg) <span style="font-weight:400;font-size:10px;text-transform:none;">(calculada automáticamente)</span></label>
+        <div class="tam-display" id="tam-display">—</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="calc-btn" onclick="calcular()">⚡ Calcular e Interpretar</button>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <!-- PERCENTILE TABLE -->
+    <div id="pct-section" class="pct-card">
+      <div class="pct-header" id="pct-header"></div>
+      <div class="pct-body">
+        <div id="height-badge" class="height-pct-badge"></div>
+        <div class="table-scroll-wrap">
+        <table class="ta-ref-table" id="ta-table">
+          <thead>
+            <tr>
+              <th class="pct-label">Percentil TA</th>
+              <th>TAS (mmHg)</th>
+              <th>TAD (mmHg)</th>
+            </tr>
+          </thead>
+          <tbody id="ta-tbody"></tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERPRETATION -->
+    <div id="interp-div"></div>
+
+    <!-- CRISIS QUESTION -->
+    <div id="crisis-question" style="display:none;">
+      <div class="crisis-q-header">⚠️ Crisis Hipertensiva detectada — Clasificación clínica</div>
+      <div class="crisis-q-body">
+        <p style="font-size:14px; font-weight:700; margin-bottom:4px;">¿El paciente presenta sintomatología?</p>
+        <p class="crisis-symptoms">La crisis hipertensiva requiere clasificarse según el estado clínico del paciente para definir el manejo.</p>
+        <div class="crisis-btn-group">
+          <div>
+            <button class="crisis-btn urgencia" id="btn-urgencia" onclick="setCrisis('urgencia')">
+              🟡 1. Asintomático
+            </button>
+            <div class="crisis-symptoms" style="max-width:200px; margin-top:4px;">Sin síntomas. Corregir TA en 24 h de forma escalonada.</div>
+          </div>
+          <div>
+            <button class="crisis-btn emergencia" id="btn-emergencia" onclick="setCrisis('emergencia')">
+              🔴 2. Síntomas graves
+            </button>
+            <div class="crisis-symptoms" style="max-width:220px; margin-top:4px;">
+              Cefalea intensa, alteración visual, convulsiones, vómito, encefalopatía, edema pulmonar, oliguria, déficit neurológico.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALGORITHM -->
+    <div id="algo-div"></div>
+
+    <button class="reset-btn" onclick="resetApp()">🔄 Nueva Evaluación</button>
+
+  </div><!-- end results -->
+
+  <!-- REGISTRY CARD -->
+  <div class="registry-card">
+    <div class="registry-header">
+      <span>📋</span> Registro de Tensión Arterial por Paciente
+    </div>
+    <div class="registry-body" id="registry-body">
+      <div class="registry-empty">Sin registros guardados aún.</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="save-toast" id="save-toast">✅ Registro guardado</div>
+
+</div><!-- container -->
+
+<div class="app-footer">
+  <span class="footer-name">Dr. Miguel Ángel Morales Meza</span>
+  Médico Pediatra · Instructor RENEO<br>
+  <span style="font-size:11px; color:#94a3b8;">Hospital General de Ticoman (IMSS Bienestar) · HGZ 68 · Ciudad de México</span>
+</div>
+
+</div><!-- /_app_root -->
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+// Height percentiles [p3,p5,p10,p25,p50,p75,p90,p95,p97] by age for boys and girls
+const heightData = {
+  nina: {
+    1:  [68.9,69.6,70.8,72.6,74.3,76.1,77.8,78.9,79.7],
+    2:  [80.0,80.9,82.3,84.4,86.4,88.5,90.4,91.7,92.9],
+    3:  [87.4,88.4,90.0,92.5,95.1,97.6,100.0,101.4,102.7],
+    4:  [94.1,95.2,97.0,99.8,102.7,105.5,108.0,109.7,111.3],
+    5:  [100.1,101.3,103.3,106.3,109.4,112.5,115.3,117.0,118.9],
+    6:  [105.4,106.7,108.8,112.2,115.5,118.8,121.7,123.6,125.6],
+    7:  [110.5,111.9,114.2,117.9,121.5,125.1,128.3,130.3,132.3],
+    8:  [115.6,117.1,119.6,123.5,127.3,131.2,134.7,136.9,139.1],
+    9:  [120.8,122.4,125.1,129.3,133.5,137.7,141.5,143.9,146.3],
+    10: [126.3,128.1,131.0,135.5,140.1,144.7,148.9,151.5,154.1],
+    11: [132.3,134.2,137.4,142.3,147.3,152.2,156.6,159.3,161.9],
+    12: [138.4,140.3,143.7,148.8,154.1,159.2,163.6,166.2,168.7],
+    13: [143.6,145.5,148.7,153.8,159.0,164.0,168.2,170.6,172.9],
+    14: [147.2,148.9,152.0,156.8,161.7,166.4,170.4,172.6,174.7],
+    15: [149.2,150.8,153.7,158.2,162.9,167.4,171.2,173.3,175.2],
+    16: [150.1,151.6,154.4,158.8,163.4,167.8,171.5,173.5,175.4],
+    17: [150.5,152.0,154.7,159.1,163.6,168.0,171.7,173.7,175.5]
+  },
+  nino: {
+    1:  [71.0,71.7,72.9,74.5,76.1,77.8,79.4,80.5,81.5],
+    2:  [81.7,82.5,83.9,85.8,87.8,89.8,91.6,92.8,93.9],
+    3:  [88.7,89.6,91.1,93.5,96.1,98.6,100.9,102.2,103.5],
+    4:  [94.9,95.9,97.6,100.4,103.3,106.1,108.6,110.1,111.7],
+    5:  [100.7,101.8,103.7,106.8,110.0,113.1,115.9,117.6,119.2],
+    6:  [106.1,107.2,109.3,112.7,116.0,119.3,122.2,124.0,125.8],
+    7:  [111.2,112.4,114.6,118.2,121.7,125.1,128.2,130.1,132.0],
+    8:  [116.0,117.3,119.7,123.5,127.3,130.9,134.3,136.3,138.4],
+    9:  [120.8,122.2,124.7,128.8,132.8,136.7,140.2,142.4,144.6],
+    10: [125.6,127.1,129.8,134.1,138.4,142.5,146.3,148.6,151.1],
+    11: [130.4,132.1,135.0,139.7,144.3,148.7,152.8,155.3,158.0],
+    12: [135.8,137.6,140.8,145.9,150.8,155.5,160.0,162.7,165.5],
+    13: [142.0,144.0,147.5,153.0,158.4,163.5,168.1,171.0,173.9],
+    14: [149.1,151.1,154.8,160.5,166.1,171.4,176.1,178.9,181.7],
+    15: [155.4,157.3,161.0,166.7,172.2,177.3,181.8,184.4,187.0],
+    16: [160.1,161.9,165.4,170.8,176.2,181.1,185.3,187.7,190.1],
+    17: [162.8,164.5,167.8,172.9,178.2,182.9,187.0,189.2,191.4]
+  }
+};
+const heightPctLabels = ['p3','p5','p10','p25','p50','p75','p90','p95','p97'];
+
+// BP tables: indexed by [sex][age][pct_ta][pct_talla_col]
+// Columns: p5, p10, p25, p50, p75, p90, p95
+// Rows per age: p90_sys, p95_sys, p99_sys, p90_dia, p95_dia, p99_dia
+
+// NIÑOS (Boys)
+const bpNino = {
+  1:  { s90:[94,95,97,99,100,102,103], s95:[98,99,101,103,104,106,106], s99:[105,106,108,110,112,113,114], d90:[49,50,51,52,53,53,54], d95:[54,54,55,56,57,58,58], d99:[61,62,63,64,65,66,66] },
+  2:  { s90:[97,99,100,102,104,105,106], s95:[101,102,104,106,108,109,110], s99:[109,110,111,113,115,117,117], d90:[54,55,56,57,58,58,59], d95:[59,59,60,61,62,63,63], d99:[66,67,68,69,70,71,71] },
+  3:  { s90:[100,101,103,105,107,108,109], s95:[104,105,107,109,110,112,113], s99:[111,112,113,115,117,119,120], d90:[59,59,60,61,62,63,63], d95:[63,63,64,65,66,67,67], d99:[71,71,72,73,74,75,75] },
+  4:  { s90:[102,103,105,107,109,110,111], s95:[106,107,109,111,112,114,115], s99:[113,114,116,118,120,121,122], d90:[62,63,64,65,66,66,67], d95:[66,67,68,69,70,71,71], d99:[74,75,76,77,78,78,79] },
+  5:  { s90:[104,105,106,108,110,111,112], s95:[108,109,110,112,114,115,116], s99:[115,116,118,120,121,123,123], d90:[65,66,67,68,69,69,70], d95:[69,70,71,72,73,74,74], d99:[77,78,79,80,81,81,82] },
+  6:  { s90:[105,106,108,110,111,113,113], s95:[109,110,112,114,115,117,117], s99:[116,117,119,121,123,124,125], d90:[68,68,69,70,71,72,72], d95:[72,72,73,74,75,76,76], d99:[80,80,81,82,83,84,84] },
+  7:  { s90:[106,107,109,111,113,114,115], s95:[110,111,113,115,117,118,119], s99:[117,118,120,122,124,125,126], d90:[70,70,71,72,73,74,74], d95:[74,75,75,76,77,78,78], d99:[82,82,83,84,85,86,86] },
+  8:  { s90:[107,108,110,112,114,115,116], s95:[111,112,114,116,118,119,120], s99:[119,120,122,123,125,127,127], d90:[71,71,72,73,74,75,76], d95:[75,76,77,78,79,79,80], d99:[83,84,85,86,87,87,88] },
+  9:  { s90:[109,110,112,114,115,117,118], s95:[113,114,116,118,119,121,121], s99:[120,121,123,125,127,128,129], d90:[72,73,74,75,76,76,77], d95:[76,77,78,79,80,81,81], d99:[84,85,86,87,88,88,89] },
+  10: { s90:[111,112,114,115,117,119,119], s95:[115,116,117,119,121,122,123], s99:[122,123,125,127,128,130,130], d90:[73,73,74,75,76,77,78], d95:[77,78,79,80,81,81,82], d99:[85,86,86,88,88,89,90] },
+  11: { s90:[113,114,115,117,119,120,121], s95:[117,118,119,121,123,124,125], s99:[124,125,127,129,130,132,132], d90:[74,74,75,76,77,78,78], d95:[78,78,79,80,81,82,82], d99:[86,86,87,88,89,90,90] },
+  12: { s90:[115,116,118,120,121,123,123], s95:[119,120,122,123,125,127,127], s99:[126,127,129,131,133,134,135], d90:[74,75,75,76,77,78,79], d95:[78,79,80,81,82,82,83], d99:[86,87,88,89,90,90,91] },
+  13: { s90:[117,118,120,122,124,125,126], s95:[121,122,124,126,128,129,130], s99:[128,130,131,133,135,136,137], d90:[75,75,76,77,78,79,79], d95:[79,80,81,82,83,83,84], d99:[87,87,88,89,90,91,91] },
+  14: { s90:[120,121,123,125,126,128,128], s95:[124,125,127,128,130,132,132], s99:[131,132,134,136,138,139,140], d90:[75,76,77,78,79,79,80], d95:[79,80,81,82,83,84,84], d99:[87,88,89,90,91,92,92] },
+  15: { s90:[122,122,124,126,128,129,131], s95:[126,127,129,131,133,134,135], s99:[134,135,136,138,140,142,142], d90:[76,77,78,79,79,80,81], d95:[80,81,82,83,84,85,85], d99:[88,89,90,91,92,93,93] },
+  16: { s90:[125,126,128,130,132,133,134], s95:[129,130,132,134,135,137,137], s99:[136,137,139,141,143,144,145], d90:[78,79,80,81,82,82,82], d95:[82,83,84,85,85,86,87], d99:[90,90,91,92,93,94,94] },
+  17: { s90:[128,130,132,134,136,136,137], s95:[132,133,135,136,138,140,140], s99:[139,140,141,143,145,146,147], d90:[80,80,81,82,83,84,84], d95:[84,85,86,87,87,88,89], d99:[92,93,94,95,96,96,97] }
+};
+
+// NIÑAS (Girls)
+const bpNina = {
+  1:  { s90:[97,97,98,100,101,102,103], s95:[100,101,102,104,105,106,107], s99:[108,108,109,111,112,113,114], d90:[52,53,53,54,55,55,56], d95:[56,57,57,58,59,60,60], d99:[64,64,65,65,66,67,67] },
+  2:  { s90:[98,99,100,101,103,104,105], s95:[102,103,104,105,107,108,109], s99:[109,110,111,112,113,115,116], d90:[57,57,58,59,60,61,61], d95:[61,62,62,63,64,65,65], d99:[69,69,70,70,71,72,72] },
+  3:  { s90:[100,100,102,103,104,106,106], s95:[104,104,105,107,108,109,110], s99:[111,111,113,114,115,116,117], d90:[61,62,62,63,64,64,65], d95:[65,66,66,67,68,68,69], d99:[73,73,74,74,75,76,76] },
+  4:  { s90:[101,102,103,104,106,107,108], s95:[105,106,107,108,110,111,112], s99:[112,113,114,115,117,118,119], d90:[64,64,65,66,67,67,68], d95:[68,69,69,70,71,71,72], d99:[76,76,77,77,78,79,79] },
+  5:  { s90:[103,103,105,106,107,109,109], s95:[107,107,108,110,111,112,113], s99:[114,115,116,117,119,120,121], d90:[66,67,67,68,69,69,70], d95:[70,71,71,72,73,73,74], d99:[78,78,79,79,80,81,81] },
+  6:  { s90:[104,105,106,108,109,110,111], s95:[108,109,110,111,113,114,115], s99:[115,116,117,119,120,121,122], d90:[68,68,69,70,70,71,72], d95:[72,72,73,74,74,75,76], d99:[80,80,80,81,82,83,83] },
+  7:  { s90:[106,107,108,109,111,112,113], s95:[110,110,112,113,115,116,116], s99:[117,118,119,120,122,123,124], d90:[69,70,70,71,72,72,73], d95:[73,74,74,75,76,76,77], d99:[81,82,82,83,84,84,84] },
+  8:  { s90:[108,109,110,111,113,114,114], s95:[112,112,114,115,116,118,118], s99:[119,120,121,122,124,125,126], d90:[71,71,71,72,73,74,74], d95:[75,75,75,76,77,78,78], d99:[83,83,83,84,85,86,86] },
+  9:  { s90:[110,110,112,113,114,116,116], s95:[114,114,115,117,118,119,120], s99:[121,121,123,124,125,127,127], d90:[72,72,72,73,74,75,75], d95:[76,76,76,77,78,79,79], d99:[83,84,84,84,85,86,87] },
+  10: { s90:[112,112,114,115,116,118,118], s95:[116,116,117,119,120,121,122], s99:[123,123,125,126,127,129,129], d90:[73,73,73,74,75,76,76], d95:[77,77,77,78,79,80,80], d99:[85,85,85,86,87,87,88] },
+  11: { s90:[114,114,116,117,118,119,120], s95:[118,118,119,121,122,123,124], s99:[125,125,127,128,129,131,131], d90:[74,74,74,75,76,76,77], d95:[78,78,78,79,80,81,81], d99:[85,85,86,86,87,88,89] },
+  12: { s90:[116,116,117,119,120,121,122], s95:[119,120,121,122,124,125,126], s99:[127,127,128,130,131,132,133], d90:[75,75,75,76,77,77,78], d95:[79,79,79,80,81,82,82], d99:[86,87,87,88,88,89,90] },
+  13: { s90:[117,118,119,121,122,123,124], s95:[121,122,122,124,125,126,127], s99:[128,129,130,131,133,134,134], d90:[76,76,76,77,77,78,79], d95:[80,80,80,81,82,82,83], d99:[87,87,88,88,89,90,91] },
+  14: { s90:[119,120,121,122,124,125,125], s95:[123,123,125,126,127,129,129], d90:[77,77,77,78,78,79,80], s99:[130,130,131,133,134,135,136], d95:[81,81,81,82,83,83,84], d99:[88,88,89,89,90,91,92] },
+  15: { s90:[120,121,122,123,125,126,127], s95:[124,124,125,127,128,129,130], s99:[131,132,133,134,136,137,138], d90:[78,78,78,79,79,80,81], d95:[82,82,82,83,84,84,85], d99:[89,89,90,90,91,92,93] },
+  16: { s90:[121,121,122,124,125,126,127], s95:[125,126,126,128,130,131,132], s99:[132,132,133,135,136,137,137], d90:[78,78,79,80,80,81,82], d95:[82,82,83,83,84,84,86], d99:[90,90,90,91,91,92,93] },
+  17: { s90:[122,122,123,125,126,127,128], s95:[125,125,126,128,130,131,132], s99:[133,133,134,136,137,138,139], d90:[78,79,79,80,80,81,82], d95:[82,82,83,84,84,85,86], d99:[90,90,90,91,91,92,93] }
+};
+
+// ─── STATE ─────────────────────────────────────────────────────────────────
+let currentSex = null;
+let currentCrisisType = null;
+
+// ─── HELPERS ───────────────────────────────────────────────────────────────
+
+function setSex(sex) {
+  currentSex = sex;
+  document.getElementById('btn-nino').classList.toggle('active', sex === 'nino');
+  document.getElementById('btn-nina').classList.toggle('active', sex === 'nina');
+}
+
+function getHeightPercentile(sex, age, talla) {
+  const data = heightData[sex][age];
+  if (!data) return { pct: 'p50', col: 3 };
+  // cols: p3=0,p5=1,p10=2,p25=3,p50=4,p75=5,p90=6,p95=7,p97=8
+  // Map to TA table cols (p5,p10,p25,p50,p75,p90,p95) => indices 0-6
+  // We find which height percentile bracket the patient falls in
+  const thresholds = data; // [p3,p5,p10,p25,p50,p75,p90,p95,p97]
+  const pctNames = ['p3','p5','p10','p25','p50','p75','p90','p95','p97'];
+  // TA table uses p5,p10,p25,p50,p75,p90,p95 (indices in height array: 1,2,3,4,5,6,7)
+  // Mapping height pct to TA column index (0=p5,1=p10,2=p25,3=p50,4=p75,5=p90,6=p95)
+  
+  let heightPctIdx = 4; // default p50
+  if (talla <= thresholds[0]) { heightPctIdx = 0; }
+  else if (talla <= thresholds[1]) { heightPctIdx = 1; }
+  else if (talla <= thresholds[2]) { heightPctIdx = 2; }
+  else if (talla <= thresholds[3]) { heightPctIdx = 3; }
+  else if (talla <= thresholds[4]) { heightPctIdx = 4; }
+  else if (talla <= thresholds[5]) { heightPctIdx = 5; }
+  else if (talla <= thresholds[6]) { heightPctIdx = 6; }
+  else if (talla <= thresholds[7]) { heightPctIdx = 7; }
+  else { heightPctIdx = 8; }
+
+  const heightPctLabel = pctNames[heightPctIdx];
+  // Map to TA col (p5=0,p10=1,p25=2,p50=3,p75=4,p90=5,p95=6)
+  // height pct -> TA col: p3->p5(0), p5->p5(0), p10->p10(1), p25->p25(2), p50->p50(3), p75->p75(4), p90->p90(5), p95->p95(6), p97->p95(6)
+  const heightToTAcol = [0,0,1,2,3,4,5,6,6];
+  const tACol = heightToTAcol[heightPctIdx];
+  
+  return { pct: heightPctLabel, col: tACol };
+}
+
+function getBPValues(sex, age, tACol) {
+  const table = sex === 'nino' ? bpNino : bpNina;
+  const row = table[age];
+  if (!row) return null;
+  return {
+    s90: row.s90[tACol],
+    s95: row.s95[tACol],
+    s99: row.s99[tACol],
+    d90: row.d90[tACol],
+    d95: row.d95[tACol],
+    d99: row.d99[tACol]
+  };
+}
+
+function classifyBP(tas, tad, bp) {
+  // Compare both sys and dia, take worst
+  let tasStage = 0, tadStage = 0;
+  if (tas >= bp.s99) tasStage = 3;
+  else if (tas >= bp.s95) tasStage = 2;
+  else if (tas >= bp.s90) tasStage = 1;
+  if (tad >= bp.d99) tadStage = 3;
+  else if (tad >= bp.d95) tadStage = 2;
+  else if (tad >= bp.d90) tadStage = 1;
+  return Math.max(tasStage, tadStage);
+  // 0=normal, 1=elevated/p90, 2=stage1/p95, 3=stage2/p99+
+}
+
+function fmtDose(val, unit, decimals=2) {
+  return parseFloat(val.toFixed(decimals)) + ' ' + unit;
+}
+
+function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
+
+// ─── MAIN CALC ─────────────────────────────────────────────────────────────
+
+function calcular() {
+  const nombre = document.getElementById('nombre').value.trim() || 'Paciente';
+  const edad = parseInt(document.getElementById('edad').value);
+  const peso = parseFloat(document.getElementById('peso').value);
+  const talla = parseFloat(document.getElementById('talla').value);
+  const tas = parseInt(document.getElementById('tas').value);
+  const tad = parseInt(document.getElementById('tad').value);
+
+  if (!currentSex) { alert('Por favor seleccione el sexo del paciente.'); return; }
+  if (!edad || edad < 1 || edad > 17) { alert('Edad debe estar entre 1 y 17 años.'); return; }
+  if (!peso || peso <= 0) { alert('Ingrese un peso válido.'); return; }
+  if (!talla || talla <= 0) { alert('Ingrese una talla válida.'); return; }
+  if (!tas || !tad) { alert('Ingrese las cifras de TA.'); return; }
+
+  const sex = currentSex;
+  const { pct: heightPct, col: tACol } = getHeightPercentile(sex, edad, talla);
+  const bp = getBPValues(sex, edad, tACol);
+  if (!bp) { alert('Datos no disponibles para esta combinación de edad/talla.'); return; }
+
+  const stage = classifyBP(tas, tad, bp);
+  currentCrisisType = null;
+
+  // Save record to registry
+  saveRecord(nombre, tas, tad);
+
+  // IMC calculation
+  const tallaM = talla / 100;
+  const imc = peso / (tallaM * tallaM);
+
+  // Render results
+  renderPercentileCard(sex, nombre, edad, talla, heightPct, tACol, bp, tas, tad, peso, imc);
+  renderInterpretation(sex, stage, tas, tad);
+
+  if (stage === 3) {
+    document.getElementById('crisis-question').style.display = 'block';
+    document.getElementById('btn-urgencia').classList.remove('active');
+    document.getElementById('btn-emergencia').classList.remove('active');
+    document.getElementById('algo-div').innerHTML = '';
+  } else if (stage === 2) {
+    document.getElementById('crisis-question').style.display = 'none';
+    renderAlgorithmStage1(sex, peso);
+  } else {
+    document.getElementById('crisis-question').style.display = 'none';
+    document.getElementById('algo-div').innerHTML = '';
+  }
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function setCrisis(type) {
+  currentCrisisType = type;
+  document.getElementById('btn-urgencia').classList.toggle('active', type === 'urgencia');
+  document.getElementById('btn-emergencia').classList.toggle('active', type === 'emergencia');
+  const peso = parseFloat(document.getElementById('peso').value);
+  const sex = currentSex;
+  renderAlgorithmCrisis(sex, peso, type);
+  setTimeout(() => {
+    document.getElementById('algo-div').scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+
+// ─── RENDERERS ─────────────────────────────────────────────────────────────
+
+function renderPercentileCard(sex, nombre, edad, talla, heightPct, tACol, bp, tas, tad, peso, imc) {
+  const isBoy = sex === 'nino';
+  const sexLabel = isBoy ? '♂ Niño' : '♀ Niña';
+  const colorClass = isBoy ? 'boy' : 'girl';
+
+  const section = document.getElementById('pct-section');
+  section.className = 'pct-card ' + colorClass;
+
+  document.getElementById('pct-header').innerHTML = `
+    <span>${isBoy ? '💙' : '🌸'}</span>
+    Percentiles de TA — ${nombre} · ${edad} años · ${sexLabel} · Talla: ${talla} cm
+  `;
+
+  // IMC diagnosis
+  const imcVal = parseFloat(imc.toFixed(1));
+  let imcDx, imcColor;
+  if (imcVal < 18.5) { imcDx = 'Bajo peso'; imcColor = '#0369a1'; }
+  else if (imcVal < 25) { imcDx = 'Peso normal'; imcColor = '#16a34a'; }
+  else if (imcVal < 30) { imcDx = 'Sobrepeso'; imcColor = '#d97706'; }
+  else { imcDx = 'Obesidad'; imcColor = '#dc2626'; }
+
+  const badge = document.getElementById('height-badge');
+  badge.className = 'height-pct-badge ' + colorClass;
+  badge.innerHTML = `
+    📏 Percentil de talla: <strong>${heightPct}</strong>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    ⚖️ IMC: <strong>${imcVal} kg/m²</strong>
+    &nbsp;
+    <span style="background:${imcColor};color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;">${imcDx}</span>
+  `;
+  badge.style.flexWrap = 'wrap';
+
+  // Column names for TA table: p5,p10,p25,p50,p75,p90,p95 => indices 0-6
+  const colNames = ['p5','p10','p25','p50','p75','p90','p95'];
+  const bpTable = sex === 'nino' ? bpNino : bpNina;
+  const rowData = bpTable[edad];
+
+  // Build header row
+  const thead = document.querySelector('#ta-table thead tr');
+  thead.innerHTML = `<th class="pct-label">Percentil TA</th>` +
+    colNames.map((c, i) => `<th class="${i === tACol ? 'col-highlight' : ''}">${c}${i === tACol ? ' ★' : ''}</th>`).join('') +
+    `<th style="border-left:2px solid #e2e8f0;">TA Paciente</th>`;
+
+  // Helper to build cells with highlight on the correct column
+  function buildCells(arr) {
+    return arr.map((v, i) => `<td class="${i === tACol ? 'col-highlight' : ''}">${v}</td>`).join('');
+  }
+
+  document.getElementById('ta-tbody').innerHTML = `
+    <tr>
+      <td class="pct-label">p90 Sistólica</td>
+      ${buildCells(rowData.s90)}
+      <td rowspan="3" style="font-size:16px;font-weight:800;vertical-align:middle;border-left:2px solid #e2e8f0;">
+        ${tas}<br><span style="font-size:11px;font-weight:600;color:#64748b;">sistólica</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="pct-label">p95 Sistólica</td>
+      ${buildCells(rowData.s95)}
+    </tr>
+    <tr>
+      <td class="pct-label">p99 Sistólica</td>
+      ${buildCells(rowData.s99)}
+    </tr>
+    <tr style="border-top:2px solid #e2e8f0;">
+      <td class="pct-label">p90 Diastólica</td>
+      ${buildCells(rowData.d90)}
+      <td rowspan="3" style="font-size:16px;font-weight:800;vertical-align:middle;border-left:2px solid #e2e8f0;">
+        ${tad}<br><span style="font-size:11px;font-weight:600;color:#64748b;">diastólica</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="pct-label">p95 Diastólica</td>
+      ${buildCells(rowData.d95)}
+    </tr>
+    <tr>
+      <td class="pct-label">p99 Diastólica</td>
+      ${buildCells(rowData.d99)}
+    </tr>
+  `;
+
+  // Auto-scroll table to show highlighted column on mobile
+  setTimeout(() => {
+    const wrap = document.querySelector('.table-scroll-wrap');
+    const table = document.getElementById('ta-table');
+    if (wrap && table) {
+      const thAll = table.querySelectorAll('thead th');
+      // tACol+1 because first th is the label
+      const targetTh = thAll[tACol + 1];
+      if (targetTh) {
+        const scrollLeft = targetTh.offsetLeft - wrap.offsetWidth / 2 + targetTh.offsetWidth / 2;
+        wrap.scrollLeft = Math.max(0, scrollLeft);
+      }
+    }
+  }, 100);
+}
+
+function renderInterpretation(sex, stage, tas, tad) {
+  const div = document.getElementById('interp-div');
+  let cls, title, desc;
+  if (stage === 0) {
+    cls = 'interp-normal';
+    title = '✅ Tensión Arterial NORMAL';
+    desc = `La TA del paciente (${tas}/${tad} mmHg) se encuentra por debajo del percentil 90 para su edad, sexo y talla. No se cumple criterio para hipertensión arterial.`;
+  } else if (stage === 1) {
+    cls = 'interp-normal';
+    title = '📊 TA Elevada (entre p90 y p95)';
+    desc = `La TA del paciente (${tas}/${tad} mmHg) se encuentra entre el percentil 90 y 95. Requiere vigilancia y confirmar con mediciones repetidas. Considerar causas secundarias.`;
+  } else if (stage === 2) {
+    cls = 'interp-stage1';
+    title = '⚠️ Hipertensión Arterial Estadio 1 (≥ p95)';
+    desc = `La TA del paciente (${tas}/${tad} mmHg) alcanza o supera el percentil 95. Se diagnostica Hipertensión Arterial Estadio 1. Se recomienda manejo farmacológico y estudio etiológico.`;
+  } else {
+    cls = 'interp-stage2';
+    title = '🚨 Hipertensión Arterial Estadio 2 — CRISIS HIPERTENSIVA (≥ p99)';
+    desc = `La TA del paciente (${tas}/${tad} mmHg) alcanza o supera el percentil 99. Se trata de una Crisis Hipertensiva. Defina si se trata de Urgencia o Emergencia hipertensiva según la presencia de síntomas.`;
+  }
+  div.innerHTML = `<div class="interp-card ${cls}"><div class="interp-title">${title}</div><div class="interp-desc">${desc}</div></div>`;
+}
+
+function renderAlgorithmStage1(sex, peso) {
+  const isBoy = sex === 'nino';
+  const colorClass = isBoy ? 'boy' : 'girl';
+  const capIcon = isBoy ? '💙' : '🌸';
+
+  // Nifedipino: 0.25–0.5 mg/kg VO max 10 mg
+  const nifMin = clamp(0.25*peso, 0.1, 10);
+  const nifMax = clamp(0.5*peso, 0.1, 10);
+  // Captopril: 0.5–1 mg/kg VO max 25 mg
+  const capMin = clamp(0.5*peso, 0.1, 25);
+  const capMax = clamp(1.0*peso, 0.1, 25);
+  // Hidralazina: 0.15–0.5 mg/kg EV
+  const hidMin = parseFloat((0.15*peso).toFixed(2));
+  const hidMax = parseFloat((0.5*peso).toFixed(2));
+
+  document.getElementById('algo-div').innerHTML = `
+    <div class="algo-card ${colorClass}">
+      <div class="algo-header">${capIcon} Manejo Hipertensión Estadio 1 — Dosis calculadas para ${peso} kg</div>
+      <div class="algo-body">
+        <div class="algo-block urgencia-block">
+          <div class="drug-name">① Nifedipino</div>
+          <div class="drug-dose">0.25–0.5 mg/kg VO o sublingual · Máx 10 mg/dosis · Repetir hasta 3 veces</div>
+          <div class="drug-calc">📌 Dosis calculada: <strong>${fmtDose(nifMin,'mg')} – ${fmtDose(nifMax,'mg')}</strong> VO/sublingual c/15–20 min (máx 3 dosis)</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="alt-label">Si no responde, agregar:</div>
+        <div class="algo-block urgencia-block">
+          <div class="drug-name">② Captopril</div>
+          <div class="drug-dose">0.5–1 mg/kg VO · Máximo 25 mg/dosis</div>
+          <div class="drug-calc">📌 Dosis calculada: <strong>${fmtDose(capMin,'mg')} – ${fmtDose(capMax,'mg')}</strong> VO</div>
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="alt-label">Si persiste, agregar:</div>
+        <div class="algo-block urgencia-block">
+          <div class="drug-name">③ Hidralazina</div>
+          <div class="drug-dose">0.15–0.5 mg/kg EV lento</div>
+          <div class="drug-calc">📌 Dosis calculada: <strong>${fmtDose(hidMin,'mg')} – ${fmtDose(hidMax,'mg')}</strong> EV lento</div>
+        </div>
+        <p class="note-text" style="margin-top:10px;">Objetivo: Descenso gradual de TA. Iniciar estudio etiológico. Vigilar función renal y electrolitos.</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderAlgorithmCrisis(sex, peso, crisisType) {
+  const isBoy = sex === 'nino';
+  const colorClass = isBoy ? 'boy' : 'girl';
+  const capIcon = isBoy ? '💙' : '🌸';
+
+  if (crisisType === 'urgencia') {
+    // Same as Stage 1 but labeled as urgency
+    const nifMin = clamp(0.25*peso, 0.1, 10);
+    const nifMax = clamp(0.5*peso, 0.1, 10);
+    const capMin = clamp(0.5*peso, 0.1, 25);
+    const capMax = clamp(1.0*peso, 0.1, 25);
+    const hidMin = parseFloat((0.15*peso).toFixed(2));
+    const hidMax = parseFloat((0.5*peso).toFixed(2));
+
+    document.getElementById('algo-div').innerHTML = `
+      <div class="algo-card ${colorClass}">
+        <div class="algo-header">${capIcon} 🟡 URGENCIA HIPERTENSIVA — Dosis calculadas para ${peso} kg</div>
+        <div class="algo-body">
+          <p style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:12px;">Objetivo: Corregir TA en 24 horas de forma escalonada con medicación oral/sublingual.</p>
+          <div class="algo-block urgencia-block">
+            <div class="drug-name">① Nifedipino (1ª línea)</div>
+            <div class="drug-dose">0.25–0.5 mg/kg VO o sublingual · Máx 10 mg/dosis · Repetir hasta 3 veces c/15–20 min</div>
+            <div class="drug-calc">📌 Dosis: <strong>${fmtDose(nifMin,'mg')} – ${fmtDose(nifMax,'mg')}</strong> VO/sublingual</div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="alt-label">Si no responde al Nifedipino:</div>
+          <div class="algo-block urgencia-block">
+            <div class="drug-name">② Captopril</div>
+            <div class="drug-dose">0.5–1 mg/kg VO · Máximo 25 mg/dosis</div>
+            <div class="drug-calc">📌 Dosis: <strong>${fmtDose(capMin,'mg')} – ${fmtDose(capMax,'mg')}</strong> VO</div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="alt-label">Si persiste la elevación de TA:</div>
+          <div class="algo-block urgencia-block">
+            <div class="drug-name">③ Hidralazina</div>
+            <div class="drug-dose">0.15–0.5 mg/kg EV lento</div>
+            <div class="drug-calc">📌 Dosis: <strong>${fmtDose(hidMin,'mg')} – ${fmtDose(hidMax,'mg')}</strong> EV lento</div>
+          </div>
+          <p class="note-text" style="margin-top:10px;">Monitoreo continuo de TA. Si se agudiza la sintomatología, reclasificar como Emergencia hipertensiva.</p>
+        </div>
+      </div>
+    `;
+  } else {
+    // Emergencia
+    // Nitroprusiato: 0.3–10 mcg/kg/min IV
+    const nitroMin = parseFloat((0.3*peso).toFixed(2));
+    const nitroMax = parseFloat((10*peso).toFixed(2));
+    // Nitroprusiato fórmula rápida: Peso x 6 = mg en 100 ml Dxt 5% → 1 ml/h = 1 µg/kg/min
+    const nitroMgBolsa = parseFloat((peso * 6).toFixed(1));
+    // Labetalol: 1ª dosis 0.2 mg/kg EV, 2ª dosis 0.4 mg/kg, max 20 mg/dosis; perfusión 0.25–3 mg/kg/h
+    const labetalol1 = clamp(0.2*peso, 0.1, 20);
+    const labetalol2 = clamp(0.4*peso, 0.1, 20);
+    const labetalolPerfMin = parseFloat((0.25*peso).toFixed(2));
+    const labetalolPerfMax = parseFloat((3*peso).toFixed(2));
+    // Urapidilo: 0.8–3 mg/kg/h
+    const uraMin = parseFloat((0.8*peso).toFixed(2));
+    const uraMax = parseFloat((3*peso).toFixed(2));
+    // Nifedipino paciente consciente: 0.25–0.5 mg/kg/día en 1–2 dosis, máx 10 mg
+    const nifEmgMin = clamp(0.25*peso, 0.1, 10);
+    const nifEmgMax = clamp(0.5*peso, 0.1, 10);
+    // Furosemida hipervolémica: 0.5–2 mg/kg/dosis, máx 20 mg (>12 años máx 40 mg)
+    const furoMin = clamp(0.5*peso, 0.1, 20);
+    const furoMax = clamp(2*peso, 0.1, 20);
+    // Nicardipino PRES/neonatos: 30 µg/kg, máx 2 mg/dosis
+    const nicarDosis = clamp(0.03*peso, 0.001, 2);
+
+    document.getElementById('algo-div').innerHTML = `
+      <div class="algo-card ${colorClass}">
+        <div class="algo-header">${capIcon} 🔴 EMERGENCIA HIPERTENSIVA — Dosis calculadas para ${peso} kg</div>
+        <div class="algo-body">
+
+          <p style="font-size:13px;font-weight:700;color:#991b1b;margin-bottom:4px;">
+            🎯 Objetivo: Reducir TA en <strong>1/3 en las primeras 6 h</strong>, otro 1/3 en las siguientes 24–36 h, normalizar en 48–72 h.
+          </p>
+          <p style="font-size:12px;color:#64748b;margin-bottom:14px;">⚠ La TA media no debe disminuir más de un 25% en 2 horas. Evitar hipotensión (riesgo de neuropatía óptica isquémica, mielopatía transversa y fallo renal agudo).</p>
+
+          <!-- STEP 1: Evaluate volemia -->
+          <div class="algo-section-title">🔍 PASO 1 — Evaluar estado de volemia</div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div style="flex:1;min-width:140px;background:#fff3cd;border:2px solid #fbbf24;border-radius:10px;padding:12px;">
+              <div style="font-weight:800;font-size:13px;color:#92400e;margin-bottom:6px;">💧 HTA HIPERVOLÉMICA</div>
+              <div style="font-size:12px;color:#78350f;line-height:1.5;">Signos de sobrecarga: edemas, hiperافlujo pulmonar, insuficiencia cardíaca, edema agudo de pulmón</div>
+              <div style="margin-top:8px;background:rgba(255,255,255,0.8);border-radius:8px;padding:8px;">
+                <div style="font-weight:800;font-size:13px;color:#92400e;">💊 Furosemida</div>
+                <div style="font-size:12px;color:#78350f;">0.5–2 mg/kg/dosis EV · Máx 20 mg<br>(>12 años: máx 40 mg/dosis)</div>
+                <div style="font-size:12px;font-weight:800;color:#92400e;margin-top:4px;">📌 ${fmtDose(furoMin,'mg')} – ${fmtDose(furoMax,'mg')} EV</div>
+                <div style="font-size:11px;color:#92400e;margin-top:2px;font-style:italic;">Sin respuesta: repetir dosis.<br>IRC/anuria persistente → diálisis peritoneal o hemodiálisis.</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:140px;background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:12px;">
+              <div style="font-weight:800;font-size:13px;color:#15803d;margin-bottom:6px;">💙 HTA NORMOVOLÉMICA</div>
+              <div style="font-size:12px;color:#166534;line-height:1.5;">Sin signos de sobrecarga hídrica → vasodilatadores (diuréticos contraindicados)</div>
+              <div style="font-size:12px;color:#166534;margin-top:6px;">→ Continuar con algoritmo siguiente ↓</div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Vasodilatadores -->
+          <div class="algo-section-title">⚡ PASO 2 — Vasodilator EV (HTA normovolémica o tras diuresis)</div>
+
+          <div class="algo-block emergencia-block">
+            <div class="drug-name">① Nitroprusiato sódico (paciente comatoso/encefálico/postconvulsivo)</div>
+            <div class="drug-dose">
+              0.5–8 µg/kg/min EV en infusión continua<br>
+              <em style="color:#dc2626;font-size:12px;">⚠ Potente vasodilatador arterial y venoso, vida media ultracorta — monitorización estricta de TA<br>
+              ⚠ Evitar si hipertensión endocraneal · No usar más de 5 días (riesgo tiocianatos en IRC)</em>
+            </div>
+            <div class="drug-calc">
+              📌 Rango: <strong>${nitroMin} – ${nitroMax} µg/min</strong><br>
+              🧪 <strong>Cálculo rápido de bomba:</strong><br>
+              <span style="background:rgba(255,255,255,0.8);display:inline-block;padding:6px 10px;border-radius:6px;margin-top:4px;font-size:13px;">
+                Peso (${peso} kg) × 6 = <strong>${nitroMgBolsa} mg</strong> de Nitroprusiato en 100 ml Dxt 5%<br>
+                → A <strong>1 ml/h = 1 µg/kg/min</strong>
+                <br><span style="font-size:11px;color:#666;">Cubrir frasco y tubuladura de la luz.</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+          <div class="alt-label">Paciente consciente o alternativa al Nitroprusiato:</div>
+
+          <div class="algo-block emergencia-block">
+            <div class="drug-name">② Nifedipino (paciente consciente, emergencia)</div>
+            <div class="drug-dose">
+              0.25–0.5 mg/kg/día en 1–2 dosis · Máx 10 mg/dosis<br>
+              <em style="font-size:12px;color:#991b1b;">Cápsulas sublinguales 10 mg · Inicio de acción 10–15 min · Pico a 2–3 h · Efecto 4–8 h<br>
+              ⚠ Contraindicado si se sospecha hemorragia cerebral</em>
+            </div>
+            <div class="drug-calc">📌 Dosis: <strong>${fmtDose(nifEmgMin,'mg')} – ${fmtDose(nifEmgMax,'mg')}</strong> sublingual/VO</div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+          <div class="alt-label">Si persiste o se requiere perfusión EV continua:</div>
+
+          <div class="algo-block emergencia-block">
+            <div class="drug-name">③ Labetalol EV</div>
+            <div class="drug-dose">
+              1ª dosis: 0.2 mg/kg EV en bolo lento<br>
+              Sin respuesta en 5–10 min → 2ª dosis: 0.4 mg/kg EV (máx 20 mg/dosis)<br>
+              Después: perfusión continua 0.25–3 mg/kg/h
+            </div>
+            <div class="drug-calc">
+              📌 1ª dosis: <strong>${fmtDose(labetalol1,'mg')}</strong> EV lento<br>
+              📌 2ª dosis: <strong>${fmtDose(labetalol2,'mg')}</strong> EV (si no responde en 5–10 min)<br>
+              📌 Perfusión: <strong>${fmtDose(labetalolPerfMin,'mg/h')} – ${fmtDose(labetalolPerfMax,'mg/h')}</strong>
+            </div>
+            <p class="note-text">⚠ Contraindicado en cardiopatía o asma bronquial → usar Urapidilo</p>
+          </div>
+
+          <div class="arrow-down">↓</div>
+          <div class="alt-label">Si cardiopatía o asma: sustituir por</div>
+
+          <div class="algo-block emergencia-block">
+            <div class="drug-name">④ Urapidilo EV (si cardiopatía o asma)</div>
+            <div class="drug-dose">0.8–3 mg/kg/h perfusión EV continua</div>
+            <div class="drug-calc">📌 Perfusión: <strong>${fmtDose(uraMin,'mg/h')} – ${fmtDose(uraMax,'mg/h')}</strong></div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+          <div class="alt-label">Síndrome de encefalopatía posterior reversible (PRES) o neonatos:</div>
+
+          <div class="algo-block emergencia-block">
+            <div class="drug-name">⑤ Nicardipino EV (PRES o neonatos)</div>
+            <div class="drug-dose">30 µg/kg EV · Máx 2 mg/dosis</div>
+            <div class="drug-calc">📌 Dosis: <strong>${fmtDose(nicarDosis,'mg')}</strong> EV</div>
+          </div>
+
+          <!-- Monitoring -->
+          <div class="algo-section-title" style="margin-top:14px;">🏥 MONITOREO Y SEGUIMIENTO</div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;font-size:12px;line-height:1.8;color:#374151;">
+            <div>• <strong>Ingreso a UCIP</strong> — monitoreo continuo de TA, FC, FR, diuresis</div>
+            <div>• Controles de TA <strong>horarios</strong>; si empeoramiento clínico, volver a niveles previos tolerados</div>
+            <div>• Vigilar: <strong>función renal</strong>, electrolitos, estado neurológico cada hora</div>
+            <div>• En IRC: riesgo de intoxicación por tiocianatos con Nitroprusiato — no usar >5 días</div>
+            <div>• Una reducción de TA rápida con daño renal puede empeorar función renal en los primeros días — no modificar estrategia por esto</div>
+            <div>• Iniciar <strong>estudio etiológico urgente</strong> de causa de HTA secundaria</div>
+            <div>• Al estabilizar: instaurar tratamiento antihipertensivo de sostén VO</div>
+          </div>
+
+        </div>
+      </div>
+    `;
+  }
+}
+
+function resetApp() {
+  document.getElementById('nombre').value = '';
+  document.getElementById('edad').value = '';
+  document.getElementById('peso').value = '';
+  document.getElementById('talla').value = '';
+  document.getElementById('tas').value = '';
+  document.getElementById('tad').value = '';
+  document.getElementById('tam-display').textContent = '—';
+  currentSex = null;
+  currentCrisisType = null;
+  document.getElementById('btn-nino').classList.remove('active');
+  document.getElementById('btn-nina').classList.remove('active');
+  document.getElementById('results').style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ─── CLOCK ──────────────────────────────────────────────────────────────────
+(function startClock() {
+  const dias = ['Domingo','Lunes','Martes','Mi\u00e9rcoles','Jueves','Viernes','S\u00e1bado'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  function tick() {
+    const n = new Date();
+    const h = String(n.getHours()).padStart(2,'0');
+    const m = String(n.getMinutes()).padStart(2,'0');
+    const s = String(n.getSeconds()).padStart(2,'0');
+    const d = dias[n.getDay()];
+    const day = n.getDate();
+    const mon = meses[n.getMonth()];
+    const yr = n.getFullYear();
+    document.getElementById('clock-display').textContent =
+      h + ':' + m + ':' + s + ' \u2022 ' + d + ' ' + day + ' ' + mon + ' ' + yr;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ─── TAM AUTO-CALC ───────────────────────────────────────────────────────────
+function calcTAM() {
+  const tas = parseFloat(document.getElementById('tas').value);
+  const tad = parseFloat(document.getElementById('tad').value);
+  const el = document.getElementById('tam-display');
+  if (!isNaN(tas) && !isNaN(tad) && tas > 0 && tad > 0) {
+    const tam = Math.round(tad + (tas - tad) / 3);
+    el.textContent = tam + ' mmHg';
+  } else {
+    el.textContent = '\u2014';
+  }
+}
+
+// ─── REGISTRY (localStorage) ─────────────────────────────────────────────────
+const REG_KEY = 'hta_ped_registry';
+
+function loadRegistry() {
+  try { return JSON.parse(localStorage.getItem(REG_KEY)) || {}; }
+  catch(e) { return {}; }
+}
+function saveRegistry(data) {
+  localStorage.setItem(REG_KEY, JSON.stringify(data));
+}
+
+function saveRecord(nombre, tas, tad) {
+  if (!nombre || isNaN(tas) || isNaN(tad)) return;
+  const tam = Math.round(tad + (tas - tad) / 3);
+  const now = new Date();
+  // Date key: YYYY-MM-DD for sorting
+  const dateKey = now.getFullYear() + '-' +
+    String(now.getMonth()+1).padStart(2,'0') + '-' +
+    String(now.getDate()).padStart(2,'0');
+  const timeStr = String(now.getHours()).padStart(2,'0') + ':' +
+    String(now.getMinutes()).padStart(2,'0') + ':' +
+    String(now.getSeconds()).padStart(2,'0');
+  // Display date label
+  const dias = ['Dom','Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const dateLabel = dias[now.getDay()] + ' ' + now.getDate() + ' ' +
+    meses[now.getMonth()] + ' ' + now.getFullYear();
+
+  const reg = loadRegistry();
+  if (!reg[dateKey]) reg[dateKey] = { label: dateLabel, patients: {} };
+  const nameLower = nombre.trim();
+  if (!reg[dateKey].patients[nameLower]) reg[dateKey].patients[nameLower] = [];
+  reg[dateKey].patients[nameLower].push({ time: timeStr, tas, tad, tam });
+  saveRegistry(reg);
+  renderRegistry();
+  showToast();
+}
+
+function showToast() {
+  const t = document.getElementById('save-toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function deletePatient(dateKey, patientName) {
+  if (!confirm('¿Borrar todos los registros de ' + patientName + ' del ' + dateKey + '?')) return;
+  const reg = loadRegistry();
+  if (reg[dateKey] && reg[dateKey].patients[patientName]) {
+    delete reg[dateKey].patients[patientName];
+    if (Object.keys(reg[dateKey].patients).length === 0) delete reg[dateKey];
+  }
+  saveRegistry(reg);
+  renderRegistry();
+}
+
+function togglePatient(btn, dateKey, patientName) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  // Close all open panels first
+  document.querySelectorAll('.reg-records-panel.open').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.reg-patient-row.open').forEach(r => r.classList.remove('open'));
+  if (!isOpen) {
+    panel.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+
+function renderRegistry() {
+  const body = document.getElementById('registry-body');
+  const reg = loadRegistry();
+  const dateKeys = Object.keys(reg).sort().reverse(); // most recent first
+
+  if (dateKeys.length === 0) {
+    body.innerHTML = '<div class="registry-empty">Sin registros guardados a\u00fan.</div>';
+    return;
+  }
+
+  let html = '';
+  dateKeys.forEach(dateKey => {
+    const group = reg[dateKey];
+    // Sort patients alphabetically within same day
+    const patNames = Object.keys(group.patients).sort((a,b) => a.localeCompare(b,'es'));
+    html += '<div class="reg-date-group">';
+    html += '<div class="reg-date-label">📅 ' + group.label + '</div>';
+    patNames.forEach(pName => {
+      const records = group.patients[pName];
+      const lastRec = records[records.length - 1];
+      const safeDate = dateKey.replace(/[^a-zA-Z0-9]/g,'_');
+      const safeName = pName.replace(/['"<>&]/g, c => ({'\'':'&#39;','"':'&quot;','<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+      const safeNameJS = pName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      const safeDateJS = dateKey.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      html += '<div class="reg-patient-row" id="row_' + safeDate + '_' + safeName + '" onclick="togglePatient(this,\'' + safeDateJS + '\',\'' + safeNameJS + '\')">';
+      html += '<div><div class="reg-patient-name">' + safeName + '</div>';
+      html += '<div class="reg-patient-meta">' + records.length + ' registro(s) \u00b7 \u00daltimo: ' + lastRec.time + ' \u00b7 TA ' + lastRec.tas + '/' + lastRec.tad + ' TAM ' + lastRec.tam + '</div></div>';
+      html += '<span class="reg-expand-icon">›</span>';
+      html += '</div>';
+      // Records panel
+      html += '<div class="reg-records-panel" id="panel_' + safeDate + '_' + safeName + '">';
+      html += '<div class="reg-record-header"><span>Hora</span><span>TAS</span><span>TAD</span><span>TAM</span></div>';
+      records.forEach(r => {
+        html += '<div class="reg-record-row">';
+        html += '<span class="reg-record-time">' + r.time + '</span>';
+        html += '<span class="reg-record-tas">' + r.tas + ' mmHg</span>';
+        html += '<span class="reg-record-tad">' + r.tad + ' mmHg</span>';
+        html += '<span class="reg-record-tam">' + r.tam + ' mmHg</span>';
+        html += '</div>';
+      });
+      html += '<button class="reg-delete-btn" onclick="event.stopPropagation();deletePatient(\'' + safeDateJS + '\',\'' + safeNameJS + '\')">🗑 Borrar todos los registros de ' + safeName + '</button>';
+      html += '</div>'; // end panel
+    });
+    html += '</div>'; // end date group
+  });
+  body.innerHTML = html;
+}
+
+// Initialize registry on load
+renderRegistry();
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SISTEMA DE LICENCIAS — Opción C: código de activación + fingerprint + expiración
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ── Configuración (modificar solo estos valores para nuevas versiones) ──────
+const _LC = {
+  // Sal maestra secreta — nunca cambiar entre versiones o invalida licencias
+  _s: '\x48\x54\x41\x50\x65\x64\x4d\x4d\x4d\x32\x30\x32\x35',
+  // Versión de la app — puede cambiar
+  _v: 'v1',
+  // Días de gracia para verificación de expiración (tolerancia de reloj)
+  _grace: 1,
+  // Clave localStorage
+  _k: '__hta_lic__'
+};
+
+// ── Utilidades de hash (djb2 + xor fold → base36) ───────────────────────────
+function _h32(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = (h * 0x01000193) >>> 0;
+  }
+  return h;
+}
+function _hStr(str) {
+  let a = _h32(str), b = _h32(str.split('').reverse().join(''));
+  let c = (a ^ (b << 13) ^ (b >>> 19)) >>> 0;
+  return c.toString(36).toUpperCase().padStart(7,'0');
+}
+
+// ── Fingerprint del dispositivo (estable, sin APIs externas) ─────────────────
+function _fp() {
+  const nav = navigator;
+  const parts = [
+    nav.language || '',
+    (nav.languages || []).join(','),
+    String(screen.width),
+    String(screen.height),
+    String(screen.colorDepth),
+    nav.platform || '',
+    String(new Date().getTimezoneOffset()),
+    nav.hardwareConcurrency || '',
+    nav.deviceMemory || ''
+  ];
+  return _hStr(parts.join('|'));
+}
+
+// ── Decodificar código → {fp, expYYYYMM, tag} ───────────────────────────────
+// Formato interno del código: BASE36(hash_validacion) + '-' + BASE36(payload)
+// Payload = fp(7) + expYYYYMM(6) + tag(3) = 16 chars base36
+// El código que ve el usuario tiene formato legible: XXXX-XXXX-XXXX-XXXX (16 chars sin guiones de agrupación)
+function _encodePayload(fp7, yyyymm, tag3) {
+  // tag3: 3 chars alfanuméricos identificando al licenciatario (ej: 'HGZ')
+  const raw = (fp7 + yyyymm + tag3).toUpperCase();
+  return raw;
+}
+function _makeChecksum(payload) {
+  const combined = _LC._s + payload + _LC._v;
+  return _hStr(combined).substring(0,4);
+}
+function _buildCode(fp7, yyyymm, tag3) {
+  const payload = _encodePayload(fp7, yyyymm, tag3);  // 16 chars
+  const chk = _makeChecksum(payload);                  // 4 chars
+  const full = chk + payload;                          // 20 chars
+  // Agrupar en bloques de 5 para legibilidad: XXXXX-XXXXX-XXXXX-XXXXX
+  return full.match(/.{1,5}/g).join('-');
+}
+function _parseCode(code) {
+  const clean = code.replace(/[-\s]/g,'').toUpperCase();
+  if (clean.length !== 20) return null;
+  const chk      = clean.substring(0,4);
+  const payload  = clean.substring(4);      // 16
+  const fp7      = payload.substring(0,7);
+  const yyyymm   = payload.substring(7,13); // YYYYMM
+  const tag3     = payload.substring(13,16);
+  return { chk, payload, fp7, yyyymm, tag3, clean };
+}
+
+// ── Validar código ───────────────────────────────────────────────────────────
+function _validate(code) {
+  const p = _parseCode(code);
+  if (!p) return { ok: false, reason: 'Formato de código incorrecto.' };
+
+  // 1. Checksum
+  const expectedChk = _makeChecksum(p.payload);
+  if (p.chk !== expectedChk) return { ok: false, reason: 'Código de licencia inválido.' };
+
+  // 2. Fingerprint
+  const myFp = _fp();
+  if (p.fp7 !== myFp) return { ok: false, reason: 'Esta licencia no es válida para este dispositivo.' };
+
+  // 3. Expiración
+  const yr  = parseInt(p.yyyymm.substring(0,4), 10);
+  const mo  = parseInt(p.yyyymm.substring(4,6), 10);
+  const exp = new Date(yr, mo, 1); // primer día del mes siguiente
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  if (now >= exp) return { ok: false, reason: 'Licencia expirada. Contacte al administrador.' };
+
+  return { ok: true, tag: p.tag3, expYear: yr, expMonth: mo };
+}
+
+// ── Persistencia de licencia ─────────────────────────────────────────────────
+function _saveLicense(code) { localStorage.setItem(_LC._k, code); }
+function _loadLicense()     { return localStorage.getItem(_LC._k) || ''; }
+function _clearLicense()    { localStorage.removeItem(_LC._k); }
+
+// ── Mostrar/ocultar pantalla de licencia ─────────────────────────────────────
+function _showLicenseScreen(message) {
+  document.getElementById('_lic_overlay').style.display = 'flex';
+  document.getElementById('_app_root').style.display    = 'none';
+  if (message) {
+    const el = document.getElementById('_lic_msg');
+    el.textContent = message;
+    el.style.display = 'block';
+  }
+}
+function _hideLicenseScreen() {
+  document.getElementById('_lic_overlay').style.display = 'none';
+  document.getElementById('_app_root').style.display    = 'block';
+}
+
+// ── Activar desde el formulario ───────────────────────────────────────────────
+function _activateLicense() {
+  const raw = document.getElementById('_lic_input').value.trim();
+  const result = _validate(raw);
+  const msgEl  = document.getElementById('_lic_msg');
+  if (!result.ok) {
+    msgEl.style.color   = '#dc2626';
+    msgEl.style.display = 'block';
+    msgEl.textContent   = '✗ ' + result.reason;
+    document.getElementById('_lic_input').style.borderColor = '#dc2626';
+    return;
+  }
+  _saveLicense(raw);
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const expLabel = meses[result.expMonth - 1] + ' ' + result.expYear;
+  msgEl.style.color   = '#16a34a';
+  msgEl.style.display = 'block';
+  msgEl.textContent   = '✓ Licencia activada — válida hasta ' + expLabel + ' · ' + result.tag;
+  setTimeout(_hideLicenseScreen, 1200);
+}
+
+// ── Formatear input automáticamente XXXXX-XXXXX-XXXXX-XXXXX ──────────────────
+function _fmtLicInput(e) {
+  let v = e.target.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase().substring(0,20);
+  e.target.value = v.match(/.{1,5}/g) ? v.match(/.{1,5}/g).join('-') : v;
+}
+
+// ── Generar código para este dispositivo (uso del administrador) ──────────────
+function _showFP() {
+  const fp = _fp();
+  const el = document.getElementById('_lic_fp');
+  el.textContent = 'ID Dispositivo: ' + fp;
+  el.style.display = 'block';
+}
+
+// ── Verificación al iniciar ───────────────────────────────────────────────────
+(function _checkLicense() {
+  const saved = _loadLicense();
+  if (!saved) { _showLicenseScreen(''); return; }
+  const result = _validate(saved);
+  if (!result.ok) {
+    _clearLicense();
+    _showLicenseScreen(result.reason);
+    return;
+  }
+  _hideLicenseScreen();
+})();
+</script>
+</body>
+</html>
